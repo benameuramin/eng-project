@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Secret Travel Mission | English Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:wght@700;900&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="airmail-bg">
+    <div id="app">
+        <!-- Home Screen -->
+        <section id="home-screen" class="screen active">
+            <div class="boarding-pass airmail-border">
+                <div class="pass-header">
+                    <span class="airline">SECRET MISSION AIRWAYS</span>
+                    <span class="gate-info">BOARDING NOW • GATE PR-15</span>
+                </div>
+                <div class="pass-body">
+                    <div class="badge">TOP SECRET</div>
+                    <div class="mission-brief">
+                        <h1>THE SECRET<br><span class="glitch-text" data-text="TRAVEL MISSION">TRAVEL
+                                MISSION</span></h1>
+                        <p class="subtitle cursive">Your Destination Is Classified. Complete the games, collect letters,
+                            and discover the secret country!
+                        </p>
+                    </div>
+
+                    <div class="suitcase-wrapper" id="start-btn">
+                        <div class="suitcase-3d">
+                            <div class="suitcase-top"></div>
+                            <div class="suitcase-base">
+                                <span class="suitcase-tag">START JOURNEY</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="instruction-box">
+                        <p>Unlock 5 letters to reveal your destination.</p>
+                    </div>
+                </div>
+                <div class="pass-footer">
+                    <div class="barcode-fancy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Screen -->
+        <section id="game-screen" class="screen">
+            <div class="travel-magazine">
+                <aside class="sidebar-passport">
+                    <div class="glass-passport">
+                        <div class="passport-title">
+                            <h3>OFFICIAL PASSPORT</h3>
+                            <div class="emblem">🌎</div>
+                        </div>
+                        <div class="stamp-collection" id="passport-stamps">
+                            <!-- Premium stamps injected here -->
+                        </div>
+                        <div class="flight-route">
+                            <div class="route-line" id="progress-line"></div>
+                            <div class="plane-marker" id="plane-progress">✈️</div>
+                        </div>
+                        <div class="unlocked-letters-grid" id="letters-container">
+                            <!-- Letters appear here -->
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="mission-arena">
+                    <div class="arena-header">
+                        <div class="game-meta">
+                            <span class="mission-status pulse">● MISSION ACTIVE</span>
+                            <h2 id="game-title">Loading Intel...</h2>
+                        </div>
+                        <div class="timer-widget" id="mission-timer">00:30</div>
+                    </div>
+
+                    <div id="game-content" class="game-container-inner">
+                        <!-- Dynamic Games -->
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- Decode Screen -->
+        <section id="decode-screen" class="screen">
+            <div class="decode-envelope airmail-border">
+                <h2 class="envelope-title">DECODE INTEL</h2>
+                <p>Rearrange the letters to confirm the destination.</p>
+                <div class="scrambled-area" id="shuffle-area"></div>
+                <div class="input-container">
+                    <input type="text" id="destination-guess" placeholder="NAME THE COUNTRY..." autocomplete="off">
+                    <button id="submit-guess" class="btn-decode">CONFIRM ARRIVAL</button>
+                </div>
+                <p id="guess-hint" class="hint"></p>
+            </div>
+        </section>
+
+        <!-- Final Reveal Screen -->
+        <section id="result-screen" class="screen">
+            <div class="destination-dossier">
+                <div class="confetti-canvas" id="confetti"></div>
+                <header class="dossier-header">
+                    <div class="stamp-verified">VERIFIED</div>
+                    <h1 id="reveal-country-name">JAPAN</h1>
+                    <div class="flag-circle" id="reveal-flag">🇯🇵</div>
+                </header>
+
+                <div class="dossier-grid">
+                    <div class="dossier-left">
+                        <div class="intel-box">
+                            <h4>Educational Synopsis</h4>
+                            <div id="country-facts"></div>
+                        </div>
+                        <div class="lingo-box">
+                            <h4>Local Dialect</h4>
+                            <p id="country-vocab"></p>
+                        </div>
+                    </div>
+
+                    <div class="dossier-right" id="profile-widget">
+                        <!-- Premium Puerto Rico / Country Widget -->
+                    </div>
+                </div>
+
+                <footer class="dossier-footer">
+                    <button onclick="location.reload()" class="btn-restart">NEXT MISSION</button>
+                </footer>
+            </div>
+        </section>
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="transition-overlay" class="overlay">
+        <div class="plane-flight-anim">✈️</div>
+        <div class="loading-text">PREPARING FLIGHT PATH...</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

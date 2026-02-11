@@ -1,0 +1,915 @@
+:root {
+    --sky-blue: #87CEEB;
+    --sunset-orange: #FF4500;
+    --sand-beige: #F4A460;
+    --white: #FFFFFF;
+    --deep-blue: #1E3A8A;
+    --gold-leaf: #D4AF37;
+    --glass: rgba(255, 255, 255, 0.15);
+    --shadow-premium: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--sand-beige);
+    background-image:
+        linear-gradient(rgba(135, 206, 235, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(135, 206, 235, 0.1) 1px, transparent 1px),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="40" opacity="0.05">✈️</text></svg>'),
+        url('https://www.transparenttextures.com/patterns/cartographer.png');
+    background-size: 50px 50px, 50px 50px, 80px 80px, 400px 400px;
+    background-position: 0 0, 0 0, 25px 25px, 0 0;
+    height: 100vh;
+    overflow: hidden;
+    color: var(--deep-blue);
+}
+
+.airmail-bg {
+    background-color: var(--white);
+}
+
+/* Typography Enhancements */
+h1,
+h2 {
+    font-family: 'Playfair Display', serif;
+    letter-spacing: -1px;
+}
+
+.cursive {
+    font-family: 'Comic Sans MS', cursive;
+    /* Fallback for handwritten feel */
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--sky-blue);
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.screen {
+    display: none;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 1;
+}
+
+/* Premium Airmail Border */
+.airmail-border {
+    position: relative;
+    padding: 20px;
+    background: white;
+}
+
+.airmail-border::before {
+    content: "";
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    right: -5px;
+    bottom: -5px;
+    background: repeating-linear-gradient(-45deg,
+            var(--sunset-orange),
+            var(--sunset-orange) 20px,
+            #fff 20px,
+            #fff 40px,
+            var(--sky-blue) 40px,
+            var(--sky-blue) 60px,
+            #fff 60px,
+            #fff 80px);
+    z-index: -1;
+    border-radius: 15px;
+}
+
+/* Boarding Pass Overhaul */
+.boarding-pass {
+    width: 90%;
+    max-width: 550px;
+    border-top-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    background: #fff;
+    box-shadow: var(--shadow-premium);
+}
+
+.pass-header {
+    background: var(--deep-blue);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.badge {
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    border: 3px solid var(--sunset-orange);
+    color: var(--sunset-orange);
+    padding: 5px 15px;
+    font-weight: 800;
+    transform: rotate(15deg);
+    border-radius: 5px;
+    font-size: 0.8rem;
+}
+
+.suitcase-wrapper {
+    margin: 50px 0;
+}
+
+.suitcase-3d {
+    width: 140px;
+    height: 100px;
+    background: #5D4037;
+    margin: 0 auto;
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.suitcase-3d:hover {
+    transform: translateY(-10px) rotate(3deg) scale(1.1);
+}
+
+.suitcase-top {
+    height: 15px;
+    width: 60px;
+    border: 5px solid #3E2723;
+    border-bottom: none;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    margin: 0 auto;
+    transform: translateY(-20px);
+}
+
+.suitcase-base {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.suitcase-tag {
+    background: var(--gold-leaf);
+    color: #000;
+    font-weight: 800;
+    font-size: 0.6rem;
+    padding: 5px;
+    transform: rotate(-10deg);
+}
+
+/* Magazine Layout */
+.travel-magazine {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 20px;
+    width: 95%;
+    max-width: 1300px;
+    height: 90vh;
+}
+
+.glass-passport {
+    background: rgba(10, 25, 47, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 30px;
+    padding: 30px;
+    color: white;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stamp-collection {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.premium-stamp {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    transition: all 0.5s;
+}
+
+.premium-stamp.active {
+    background: radial-gradient(circle, var(--gold-leaf), transparent);
+    border: 2px solid white;
+    animation: stamp-explosion 0.6s ease-out;
+}
+
+@keyframes stamp-explosion {
+    0% {
+        transform: scale(5);
+        opacity: 0;
+        filter: blur(10px);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+.flight-route {
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+    position: relative;
+    margin: 40px 0;
+}
+
+.route-line {
+    height: 100%;
+    width: 0%;
+    background: var(--sunset-orange);
+    position: relative;
+    transition: width 0.5s ease;
+}
+
+.plane-marker {
+    position: absolute;
+    top: -10px;
+    left: 0;
+    font-size: 1.5rem;
+    transition: left 0.5s ease;
+}
+
+/* Game Container - Magazine Feel */
+.mission-arena {
+    background: #fff;
+    border-radius: 30px;
+    padding: 50px;
+    box-shadow: var(--shadow-premium);
+    display: flex;
+    flex-direction: column;
+}
+
+.arena-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+}
+
+.pulse {
+    animation: pulse-anim 2s infinite;
+}
+
+@keyframes pulse-anim {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.timer-widget {
+    background: var(--deep-blue);
+    color: var(--gold-leaf);
+    font-family: 'Space Grotesk', sans-serif;
+    padding: 10px 20px;
+    font-weight: 800;
+    border-radius: 12px;
+}
+
+/* Swipe Game Upgraded */
+.tinder-stack {
+    width: 320px;
+    height: 450px;
+    position: relative;
+}
+
+.swipe-card-premium {
+    width: 100%;
+    height: 100%;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    border: 1px solid #eee;
+}
+
+.card-img {
+    font-size: 6rem;
+    margin-bottom: 30px;
+}
+
+.swipe-actions {
+    display: flex;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.swipe-btn-p {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #fff;
+    border: 2px solid #ddd;
+    font-size: 1.2rem;
+    transition: all 0.2s;
+}
+
+.swipe-btn-p.like {
+    border-color: #4CAF50;
+    color: #4CAF50;
+}
+
+.swipe-btn-p.dislike {
+    border-color: #F44336;
+    color: #F44336;
+}
+
+.swipe-btn-p:hover {
+    transform: scale(1.1);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Final Dossier Widget */
+.destination-dossier {
+    background: white;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 40px;
+    padding: 50px;
+    box-shadow: var(--shadow-premium);
+    position: relative;
+    overflow: hidden;
+}
+
+.dossier-grid {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.premium-widget {
+    background: #f8f9fa;
+    border-radius: 25px;
+    padding: 25px;
+    border: 1px solid #e9ecef;
+}
+
+.widget-item-p {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.widget-spots-p h5 {
+    margin-top: 15px;
+    color: var(--sky-blue);
+}
+
+.widget-vibe {
+    margin-top: 20px;
+    background: var(--deep-blue);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+/* Memory Card Game */
+.memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.card {
+    aspect-ratio: 1;
+    cursor: pointer;
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 15px;
+    font-size: 3rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-front {
+    background: linear-gradient(135deg, var(--sky-blue), var(--sunset-orange));
+    color: white;
+    font-weight: 800;
+}
+
+.card-back {
+    background: white;
+    transform: rotateY(180deg);
+    border: 2px solid var(--sand-beige);
+}
+
+/* Jigsaw Puzzle Game */
+.puzzle-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.puzzle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 450px;
+    background: var(--sand-beige);
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.puzzle-slot {
+    aspect-ratio: 1;
+    background: white;
+    border: 3px dashed var(--sky-blue);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.puzzle-slot.filled {
+    border-style: solid;
+    border-color: var(--sunset-orange);
+}
+
+.puzzle-piece {
+    width: 100%;
+    height: 100%;
+    background-size: 300%;
+    background-position: center;
+    border-radius: 8px;
+    cursor: move;
+    transition: transform 0.2s;
+}
+
+.puzzle-piece:hover {
+    transform: scale(1.05);
+}
+
+.puzzle-pieces-bank {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 15px;
+}
+
+.puzzle-piece-draggable {
+    width: 80px;
+    height: 80px;
+    background-size: 300%;
+    border-radius: 10px;
+    cursor: grab;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s;
+}
+
+.puzzle-piece-draggable:active {
+    cursor: grabbing;
+}
+
+.puzzle-piece-draggable:hover {
+    transform: scale(1.1);
+}
+
+/* Suitcase Drag & Drop Game */
+.suitcase-game {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.suitcase-drop-zone {
+    width: 400px;
+    height: 300px;
+    background: linear-gradient(135deg, #8B4513, #A0522D);
+    border-radius: 20px;
+    border: 5px solid #654321;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.suitcase-drop-zone::before {
+    content: "🧳";
+    font-size: 4rem;
+    position: absolute;
+    top: 20px;
+    opacity: 0.3;
+}
+
+.suitcase-drop-zone.drag-over {
+    border-color: var(--sunset-orange);
+    background: linear-gradient(135deg, #A0522D, #CD853F);
+}
+
+.suitcase-items {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px;
+}
+
+.suitcase-item {
+    font-size: 3rem;
+    transition: transform 0.2s;
+}
+
+.items-bank {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.draggable-item {
+    width: 100px;
+    height: 100px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: grab;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s;
+    border: 3px solid var(--sand-beige);
+}
+
+.draggable-item:active {
+    cursor: grabbing;
+}
+
+.draggable-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.draggable-item .item-emoji {
+    font-size: 3rem;
+}
+
+.draggable-item .item-label {
+    font-size: 0.7rem;
+    margin-top: 5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, var(--sky-blue), var(--sunset-orange));
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    margin: 10px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-decode {
+    background: var(--sunset-orange);
+    color: white;
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+.btn-decode:hover {
+    background: var(--sky-blue);
+    transform: scale(1.05);
+}
+
+.btn-restart {
+    background: var(--deep-blue);
+    color: var(--gold-leaf);
+    border: none;
+    padding: 15px 40px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-restart:hover {
+    background: var(--sunset-orange);
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Letter Slots */
+.letter-slot-p,
+.letter-slot {
+    background: var(--gold-leaf);
+    color: var(--deep-blue);
+    width: 50px;
+    height: 50px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.5rem;
+    margin: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    animation: letter-pop 0.5s ease-out;
+}
+
+@keyframes letter-pop {
+    0% {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(-10deg);
+    }
+
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
+}
+
+/* Shake Animation */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-10px);
+    }
+
+    75% {
+        transform: translateX(10px);
+    }
+}
+
+.shake {
+    animation: shake 0.4s;
+}
+
+/* Confetti */
+.confetti-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Decode Screen */
+.decode-envelope {
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.envelope-title {
+    font-size: 2.5rem;
+    color: var(--deep-blue);
+    margin-bottom: 20px;
+}
+
+.scrambled-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+#destination-guess {
+    width: 100%;
+    max-width: 400px;
+    padding: 15px;
+    font-size: 1.2rem;
+    text-align: center;
+    border: 3px solid var(--sky-blue);
+    border-radius: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hint {
+    color: var(--sunset-orange);
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--sky-blue), var(--sunset-orange));
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.plane-flight-anim {
+    font-size: 5rem;
+    animation: plane-fly 2s ease-in-out infinite;
+}
+
+@keyframes plane-fly {
+
+    0%,
+    100% {
+        transform: translateX(-100px) rotate(-15deg);
+    }
+
+    50% {
+        transform: translateX(100px) rotate(15deg);
+    }
+}
+
+.loading-text {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-top: 20px;
+    animation: pulse-anim 1.5s infinite;
+}
+
+/* Glitch Text Effect */
+.glitch-text {
+    position: relative;
+    display: inline-block;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0.8;
+}
+
+.glitch-text::before {
+    animation: glitch-1 0.3s infinite;
+    color: var(--sky-blue);
+    z-index: -1;
+}
+
+.glitch-text::after {
+    animation: glitch-2 0.3s infinite;
+    color: var(--sunset-orange);
+    z-index: -2;
+}
+
+@keyframes glitch-1 {
+
+    0%,
+    100% {
+        transform: translate(0);
+    }
+
+    33% {
+        transform: translate(-2px, 2px);
+    }
+
+    66% {
+        transform: translate(2px, -2px);
+    }
+}
+
+@keyframes glitch-2 {
+
+    0%,
+    100% {
+        transform: translate(0);
+    }
+
+    33% {
+        transform: translate(2px, -2px);
+    }
+
+    66% {
+        transform: translate(-2px, 2px);
+    }
+}
+
+
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .travel-magazine {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .sidebar-passport {
+        height: 200px;
+    }
+}
